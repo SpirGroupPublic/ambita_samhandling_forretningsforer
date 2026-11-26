@@ -146,7 +146,12 @@ After some processing the following early response message is returned, this mes
       "postnummer": "0501",
       "poststed": "Oslo"
     },
-    "epost": "post@kunde.no"
+    "epost": "post@kunde.no",
+    "saksbehandler": {
+      "navn": "Kari Nordmann",
+      "telefon": "22 98 38 12",
+      "epost": "kari.nordmann@kunde.no"
+    }
   },
   "klient": {
     "klienttype": "Borettslag tilknyttet",
@@ -165,6 +170,7 @@ After some processing the following early response message is returned, this mes
 * utlysingssted (announcement location) - where the clarification is announced
 * utlysingsdato (announcement date) - when the clarification will be announced
 * meldefrist (deadline) - respondents need to report before this time
+* forretningsforer.saksbehandler (optional) - the case handler at the property manager who processed the case, so the broker can get in touch with questions. navn, telefon and epost are all optional; send what you have. A missing field, or a missing part of it, is handled exactly as before
 
 ## Clarification delayed response
 
@@ -410,7 +416,12 @@ Etter innledende behandling sender forretningsfører et tidlig svar som beskrive
       "postnummer": "0501",
       "poststed": "Oslo"
     },
-    "epost": "post@kunde.no"
+    "epost": "post@kunde.no",
+    "saksbehandler": {
+      "navn": "Kari Nordmann",
+      "telefon": "22 98 38 12",
+      "epost": "kari.nordmann@kunde.no"
+    }
   },
   "klient": {
     "klienttype": "Borettslag tilknyttet",
@@ -429,6 +440,7 @@ Etter innledende behandling sender forretningsfører et tidlig svar som beskrive
 * utlysingssted – hvor forkjøpsretten blir annonsert
 * utlysingsdato – dato for publisering
 * meldefrist – siste frist for interessenter til å melde seg
+* forretningsforer.saksbehandler (valgfritt) – saksbehandleren hos forretningsfører som har behandlet saken, slik at megler kan ta kontakt ved spørsmål. Navn, telefon og epost er alle valgfrie; send det dere har. Mangler feltet, eller deler av det, behandles meldingen som før
 
 ## Utsatt forhåndsutlysing
 

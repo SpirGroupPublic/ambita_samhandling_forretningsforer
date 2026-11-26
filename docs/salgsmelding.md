@@ -329,7 +329,12 @@ Når salgsmeldingen er registrert, kan forretningsfører sende en kvittering som
       "postnummer": "0501",
       "poststed": "Oslo"
     },
-    "epost": "post@kunde.no"
+    "epost": "post@kunde.no",
+    "saksbehandler": {
+      "navn": "Kari Nordmann",
+      "telefon": "22 98 38 12",
+      "epost": "kari.nordmann@kunde.no"
+    }
   },
   "harForkjopsrett": true,
   "forkjopsrett": {
@@ -363,6 +368,7 @@ Når salgsmeldingen er registrert, kan forretningsfører sende en kvittering som
   * initiertDato – når styret ble varslet
   * meldefrist – frist for styresvar
 * tilknyttetLag – sann dersom eiendommen tilhører et lag/boligselskap
+* forretningsforer.saksbehandler (valgfritt) – saksbehandleren hos forretningsfører som har behandlet saken, slik at megler kan ta kontakt ved spørsmål. Navn, telefon og epost er alle valgfrie; send det dere har. Mangler feltet, eller deler av det, behandles meldingen som før
 
 ## Oppdatert salgsmelding
 
@@ -616,7 +622,12 @@ After receiving and processing the sales request message, a message received an 
       "postnummer": "0501",
       "poststed": "Oslo"
     },
-    "epost": "post@kunde.no"
+    "epost": "post@kunde.no",
+    "saksbehandler": {
+      "navn": "Kari Nordmann",
+      "telefon": "22 98 38 12",
+      "epost": "kari.nordmann@kunde.no"
+    }
   },
   "harForkjopsrett": true,
   "forkjopsrett": {
@@ -652,6 +663,7 @@ After receiving and processing the sales request message, a message received an 
   * initiertDato (date initialised) - The date the board will be notified
   * meldefrist (deadline) - The date the board needs to respond before
 * tilknyttetlag (connected to a cooperative)
+* forretningsforer.saksbehandler (optional) - the case handler at the property manager who processed the case, so the broker can get in touch with questions. navn, telefon and epost are all optional; send what you have. A missing field, or a missing part of it, is handled exactly as before
 
 ## Sales message updated response
 

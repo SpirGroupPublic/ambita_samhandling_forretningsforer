@@ -212,6 +212,8 @@ components:
               type: string
             epostRestanse:
               type: string
+            saksbehandler:
+              $ref: '#/components/schemas/Saksbehandler'
           required:
             - navn
             - adresse
@@ -986,6 +988,18 @@ components:
           format: decimal
         forfalt:
           type: boolean
+    Saksbehandler:
+      type: object
+      properties:
+        navn:
+          type: string
+        telefon:
+          type: string
+        epost:
+          type: string
+      description: |-
+        Saksbehandleren hos forretningsfører som har behandlet saken. Oppgis for at megler skal
+        kunne ta kontakt ved spørsmål. Alle feltene er valgfrie — send det dere har.
     Salg:
       type: object
       required:

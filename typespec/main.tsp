@@ -275,6 +275,16 @@ model Kontakt {
   eierbrok?: Eierbrok; 
 }
 
+/**
+ * Saksbehandleren hos forretningsfører som har behandlet saken. Oppgis for at megler skal
+ * kunne ta kontakt ved spørsmål. Alle feltene er valgfrie — send det dere har.
+ */
+model Saksbehandler {
+  navn?: string;
+  telefon?: string;
+  epost?: string;
+}
+
 model BasicResponse {
   type: CallbackTypes;
   ordreId: string;
@@ -283,6 +293,7 @@ model BasicResponse {
     adresse: Adresse;
     epost: string;
     epostRestanse?: string;
+    saksbehandler?: Saksbehandler;
   };
   klient?: Klient;
   levert?: ISODateTime;

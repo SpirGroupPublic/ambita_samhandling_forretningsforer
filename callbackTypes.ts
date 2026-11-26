@@ -71,6 +71,12 @@ export interface Kontakt {
   eierbrok?: Eierbrok
 }
 
+export interface Saksbehandler {
+  navn?: string
+  telefon?: string
+  epost?: string
+}
+
 export interface Callback {
   type: string
   ordreId: string
@@ -79,6 +85,7 @@ export interface Callback {
     adresse: Adresse
     epost: string
     epostRestanse?: string
+    saksbehandler?: Saksbehandler
   }
   klient?: Klient
   levert?: ISODateTime

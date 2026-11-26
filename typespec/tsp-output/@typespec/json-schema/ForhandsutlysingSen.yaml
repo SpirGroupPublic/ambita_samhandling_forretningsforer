@@ -87,6 +87,8 @@ $defs:
             type: string
           epostRestanse:
             type: string
+          saksbehandler:
+            $ref: "#/$defs/Saksbehandler"
         required:
           - navn
           - adresse
@@ -124,6 +126,18 @@ $defs:
       - gateadresse
       - postnummer
       - poststed
+  Saksbehandler:
+    type: object
+    properties:
+      navn:
+        type: string
+      telefon:
+        type: string
+      epost:
+        type: string
+    description: |-
+      Saksbehandleren hos forretningsfører som har behandlet saken. Oppgis for at megler skal
+      kunne ta kontakt ved spørsmål. Alle feltene er valgfrie — send det dere har.
   Klient:
     type: object
     properties:
