@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  typespec:
+    name: TypeSpec og typer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: typespec/package-lock.json
+
+      - name: Installer avhengigheter
+        working-directory: typespec
+        run: npm ci
+
+      # Kompilerer bare skjemaet. Klientene i typespec/generated/ regenereres ikke her,
+      # de sjekkes bare inn når endringen krever nye klienter (se AGENTS.md).
+      - name: Kompiler TypeSpec
+        working-directory: typespec
+        run: npx tsp compile .
+
+      - name: Sjekk at tsp-output er oppdatert
+        run: |
+          if [ -n "$(git status --porcelain typespec/tsp-output)" ]; then
+            echo "::error::typespec/tsp-output stemmer ikke med main.tsp. Kjør 'npx tsp compile .' i typespec/ og commit resultatet."
+            git status --porcelain typespec/tsp-output
+            git diff typespec/tsp-output
+            exit 1
+          fi
+
+      - name: Typesjekk requestTypes.ts og callbackTypes.ts
+        run: npx -y -p typescript@5.9.3 tsc --noEmit --strict requestTypes.ts callbackTypes.ts
