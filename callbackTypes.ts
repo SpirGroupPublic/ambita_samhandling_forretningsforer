@@ -287,32 +287,23 @@ export type Kravtype = 'hjemmelskrav' | 'annet'
 
 export interface Restansepost {
   kravtype: Kravtype
-  fakturanummer: string
-  kid?: string
-  fakturadato: ISODate
-  forfallsdato: ISODate
-  periodeFra: ISODate
-  periodeTil: ISODate
   kategori?: string
   beskrivelse?: string
-  nettobelop: number
-  mvaBelop: number
+  fakturanummer: string
+  fakturadato: ISODate
+  forfallsdato: ISODate
   utestaende: number
-  forfalt: boolean
 }
 
 export interface Betalingsinformasjon {
   totalsum: number
-  sumHjemmelskrav: number
-  sumAndreKrav: number
   kontonummer: string
-  kid?: string // NY: KID for samlet innbetaling
-  forfallsdato: ISODate // NY: forfall for samlet innbetaling
+  kid?: string
 }
 
 export interface Inkassosak {
   saksnummer: string
-  belop?: number
+  utestaendeBoligselskap?: number
   inkassoselskap: {
     navn: string
     telefon?: string
@@ -329,11 +320,7 @@ export interface Gebyr {
     | 'transportgebyr'
   beskrivelse?: string
   fakturanummer: string
-  kid?: string
-  forfallsdato: ISODate // NY
-  nettobelop: number
-  mvaBelop: number
-  utestaende: number
+  belop: number
 }
 
 /**
@@ -345,17 +332,13 @@ export interface RestanseResultat extends Callback {
   beregnetDato: ISODate
   merknad?: string
   restanserBoligselskap: {
-    felleskostnader: Restansepost[]
-    andreKostnader: Restansepost[]
+    krav: Restansepost[]
     betalingsinformasjon: Betalingsinformasjon
   }
   inkasso?: {
     saker: Inkassosak[]
   }
-  restanserForretningsforer?: {
-    gebyrer: Gebyr[]
-    betalingsinformasjon: Betalingsinformasjon
-  }
+  gebyrerForretningsforer?: Gebyr[]
 }
 
 /**

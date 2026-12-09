@@ -173,7 +173,6 @@ export interface Sluttbrev extends BasicProduct {
 export interface Restanse extends BasicProduct {
   type: 'restanse'
   salgsmeldingOrdreId: string
-  datoOverdragelse: ISODateTime
 }
 
 /**

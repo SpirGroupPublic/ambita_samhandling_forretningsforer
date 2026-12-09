@@ -73,8 +73,7 @@ Each request has its own `ordreId`. The latest result received is the one that a
     "epost": "aol@domene.no",
     "telefon": "12548630"
   },
-  "salgsmeldingOrdreId": "60dbe743-3edf-44f4-92e5-0922dd82ba6e",
-  "datoOverdragelse": "2026-11-01T12:00:00+01:00"
+  "salgsmeldingOrdreId": "60dbe743-3edf-44f4-92e5-0922dd82ba6e"
 }
 ```
 
@@ -83,7 +82,6 @@ Each request has its own `ordreId`. The latest result received is the one that a
 For common request fields see [boliginformasjon](boliginformasjon.md#request-fields-that-are-in-all-requests)
 
 * salgsmeldingOrdreId - Reference to the sales message order ID, so the accountant can link the request to the ownership transfer case
-* datoOverdragelse - The transfer date as registered on the broker's assignment
 
 ## Arrears result
 
@@ -114,65 +112,43 @@ The result contains all outstanding claims, due or not yet due, calculated for t
   "beregnetDato": "2026-11-01",
   "merknad": "Standard text from the accountant about arrears.",
   "restanserBoligselskap": {
-    "felleskostnader": [
+    "krav": [
       {
         "kravtype": "hjemmelskrav",
+        "kategori": "felleskostnader",
         "fakturanummer": "100234",
-        "kid": "0012345678901",
         "fakturadato": "2026-09-15",
         "forfallsdato": "2026-10-01",
-        "periodeFra": "2026-10-01",
-        "periodeTil": "2026-10-31",
-        "nettobelop": 3800.00,
-        "mvaBelop": 0.00,
-        "utestaende": 3800.00,
-        "forfalt": true
+        "utestaende": 3800.00
       },
       {
         "kravtype": "annet",
         "fakturanummer": "100235",
-        "kid": "0012345678919",
         "fakturadato": "2026-09-15",
         "forfallsdato": "2026-10-01",
-        "periodeFra": "2026-10-01",
-        "periodeTil": "2026-10-31",
-        "nettobelop": 450.00,
-        "mvaBelop": 0.00,
-        "utestaende": 450.00,
-        "forfalt": true
-      }
-    ],
-    "andreKostnader": [
+        "utestaende": 450.00
+      },
       {
         "kravtype": "annet",
         "kategori": "energi",
         "beskrivelse": "Fjernvarme 3. kvartal",
         "fakturanummer": "100411",
-        "kid": "0012345678927",
         "fakturadato": "2026-10-05",
         "forfallsdato": "2026-10-20",
-        "periodeFra": "2026-07-01",
-        "periodeTil": "2026-09-30",
-        "nettobelop": 1250.00,
-        "mvaBelop": 312.50,
-        "utestaende": 1562.50,
-        "forfalt": true
+        "utestaende": 1562.50
       }
     ],
     "betalingsinformasjon": {
       "totalsum": 5812.50,
-      "sumHjemmelskrav": 3800.00,
-      "sumAndreKrav": 2012.50,
       "kontonummer": "15032012345",
-      "kid": "0012345678927",
-      "forfallsdato": "2026-10-01"
+      "kid": "0012345678927"
     }
   },
   "inkasso": {
     "saker": [
       {
         "saksnummer": "INK-2026-0042",
-        "belop": 4250.00,
+        "utestaendeBoligselskap": 4250.00,
         "inkassoselskap": {
           "navn": "Inkasso AS",
           "telefon": "22000000",
@@ -181,28 +157,14 @@ The result contains all outstanding claims, due or not yet due, calculated for t
       }
     ]
   },
-  "restanserForretningsforer": {
-    "gebyrer": [
-      {
-        "gebyrtype": "eierskiftegebyr",
-        "beskrivelse": "Gebyr eierskifte",
-        "fakturanummer": "200118",
-        "kid": "0098765432103",
-        "forfallsdato": "2026-11-15",
-        "nettobelop": 4000.00,
-        "mvaBelop": 1000.00,
-        "utestaende": 5000.00
-      }
-    ],
-    "betalingsinformasjon": {
-      "totalsum": 5000.00,
-      "sumHjemmelskrav": 0.00,
-      "sumAndreKrav": 5000.00,
-      "kontonummer": "15032054321",
-      "kid": "0098765432103",
-      "forfallsdato": "2026-11-15"
+  "gebyrerForretningsforer": [
+    {
+      "gebyrtype": "eierskiftegebyr",
+      "beskrivelse": "Gebyr eierskifte",
+      "fakturanummer": "200118",
+      "belop": 5000.00
     }
-  }
+  ]
 }
 ```
 
@@ -211,55 +173,43 @@ The result contains all outstanding claims, due or not yet due, calculated for t
 * beregnetDato - The date the arrears are calculated for
 * merknad - Standard text from the accountant, shown to the broker (optional)
 * restanserBoligselskap - Outstanding claims to the housing company
-  * felleskostnader - Outstanding common costs (can be empty)
-  * andreKostnader - Other outstanding costs, e.g. energy and capital calls (can be empty)
+  * krav - Outstanding claims, e.g. common costs, energy and capital calls (can be empty)
   * betalingsinformasjon - Payment information for the housing company
 * inkasso - Debt collection cases (optional, only present when claims have been sent to debt collection)
-* restanserForretningsforer - Fees owed to the accountant (optional, under clarification and can be omitted)
+* gebyrerForretningsforer - Fees owed to the accountant (optional)
 
-#### Claims in felleskostnader and andreKostnader
+#### restanserBoligselskap.krav
 
 * kravtype - `hjemmelskrav` or `annet`
+* kategori - Category, e.g. `felleskostnader`, `energi` or `kapitalinnkalling` (optional)
+* beskrivelse - Description from the accountant's system (optional)
 * fakturanummer - Invoice number in the accountant's system
-* kid - KID for the claim (optional)
 * fakturadato - Invoice date
 * forfallsdato - Due date
-* periodeFra / periodeTil - The period the claim covers
-* kategori - Category, e.g. `energi` or `kapitalinnkalling` (optional, used for andreKostnader)
-* beskrivelse - Description from the accountant's system (optional, used for andreKostnader)
-* nettobelop / mvaBelop - Net amount and VAT in NOK
-* utestaende - Remaining amount to pay on the claim (partial payment is supported)
-* forfalt - true if the due date has passed
+* utestaende - Remaining amount to pay on the claim in NOK (partial payment is supported)
 
 #### betalingsinformasjon
 
 * totalsum - Sum of `utestaende` for all claims the broker is to pay. Claims under debt collection are not included
-* sumHjemmelskrav - Sum of claims with kravtype `hjemmelskrav`
-* sumAndreKrav - Sum of claims with kravtype `annet`
 * kontonummer - Account number (11 digits)
 * kid - KID for the combined payment (optional)
-* forfallsdato - Due date for the combined payment
 
-The broker pays all claims to each recipient as one combined payment. The accountant distributes the payment between the claims.
+The broker pays all claims to the housing company as one combined payment. The accountant distributes the payment between the claims.
 
 #### inkasso.saker
 
 * saksnummer - Case number at the debt collection company
-* belop - Principal sent to debt collection (optional)
+* utestaendeBoligselskap - Amount outstanding to the housing company in the case, in NOK (optional)
 * inkassoselskap - Debt collection company: navn, telefon (optional) and epost (optional)
 
 Claims under debt collection are only listed here and are settled directly with the debt collection company.
 
-#### restanserForretningsforer.gebyrer
+#### gebyrerForretningsforer
 
 * gebyrtype - One of `forhandsutlysingsgebyr`, `eierskiftegebyr`, `administrasjonsgebyr`, `noteringsgebyr` or `transportgebyr`
 * beskrivelse - Free text (optional)
 * fakturanummer - Invoice number in the accountant's system
-* kid - KID for the fee (optional)
-* forfallsdato - Due date
-* nettobelop / mvaBelop / utestaende - Amounts in NOK
-
-`betalingsinformasjon` for the fees has the same format as for the housing company.
+* belop - Amount in NOK
 
 If the arrears cannot be delivered electronically, the accountant responds with a [feil](feilmeldinger.md) message instead, e.g. code 33 `manuellBehandling`.
 
@@ -335,8 +285,7 @@ Hver forespørsel har egen `ordreId`. Siste mottatte resultat er gjeldende.
     "epost": "aol@domene.no",
     "telefon": "12548630"
   },
-  "salgsmeldingOrdreId": "60dbe743-3edf-44f4-92e5-0922dd82ba6e",
-  "datoOverdragelse": "2026-11-01T12:00:00+01:00"
+  "salgsmeldingOrdreId": "60dbe743-3edf-44f4-92e5-0922dd82ba6e"
 }
 ```
 
@@ -345,7 +294,6 @@ Hver forespørsel har egen `ordreId`. Siste mottatte resultat er gjeldende.
 Felles felter for forespørsler er beskrevet under [boliginformasjon](boliginformasjon.md#request-fields-that-are-in-all-requests)
 
 * salgsmeldingOrdreId – referanse til salgsmelding-ordren, slik at forretningsfører kan koble forespørselen til eierskiftesaken
-* datoOverdragelse – overtakelsesdato slik den står på megleroppdraget
 
 ## Restanseresultat
 
@@ -376,65 +324,43 @@ Resultatet inneholder alle utestående krav, forfalte og ikke forfalte, beregnet
   "beregnetDato": "2026-11-01",
   "merknad": "Standardtekst fra forretningsfører om restanse.",
   "restanserBoligselskap": {
-    "felleskostnader": [
+    "krav": [
       {
         "kravtype": "hjemmelskrav",
+        "kategori": "felleskostnader",
         "fakturanummer": "100234",
-        "kid": "0012345678901",
         "fakturadato": "2026-09-15",
         "forfallsdato": "2026-10-01",
-        "periodeFra": "2026-10-01",
-        "periodeTil": "2026-10-31",
-        "nettobelop": 3800.00,
-        "mvaBelop": 0.00,
-        "utestaende": 3800.00,
-        "forfalt": true
+        "utestaende": 3800.00
       },
       {
         "kravtype": "annet",
         "fakturanummer": "100235",
-        "kid": "0012345678919",
         "fakturadato": "2026-09-15",
         "forfallsdato": "2026-10-01",
-        "periodeFra": "2026-10-01",
-        "periodeTil": "2026-10-31",
-        "nettobelop": 450.00,
-        "mvaBelop": 0.00,
-        "utestaende": 450.00,
-        "forfalt": true
-      }
-    ],
-    "andreKostnader": [
+        "utestaende": 450.00
+      },
       {
         "kravtype": "annet",
         "kategori": "energi",
         "beskrivelse": "Fjernvarme 3. kvartal",
         "fakturanummer": "100411",
-        "kid": "0012345678927",
         "fakturadato": "2026-10-05",
         "forfallsdato": "2026-10-20",
-        "periodeFra": "2026-07-01",
-        "periodeTil": "2026-09-30",
-        "nettobelop": 1250.00,
-        "mvaBelop": 312.50,
-        "utestaende": 1562.50,
-        "forfalt": true
+        "utestaende": 1562.50
       }
     ],
     "betalingsinformasjon": {
       "totalsum": 5812.50,
-      "sumHjemmelskrav": 3800.00,
-      "sumAndreKrav": 2012.50,
       "kontonummer": "15032012345",
-      "kid": "0012345678927",
-      "forfallsdato": "2026-10-01"
+      "kid": "0012345678927"
     }
   },
   "inkasso": {
     "saker": [
       {
         "saksnummer": "INK-2026-0042",
-        "belop": 4250.00,
+        "utestaendeBoligselskap": 4250.00,
         "inkassoselskap": {
           "navn": "Inkasso AS",
           "telefon": "22000000",
@@ -443,28 +369,14 @@ Resultatet inneholder alle utestående krav, forfalte og ikke forfalte, beregnet
       }
     ]
   },
-  "restanserForretningsforer": {
-    "gebyrer": [
-      {
-        "gebyrtype": "eierskiftegebyr",
-        "beskrivelse": "Gebyr eierskifte",
-        "fakturanummer": "200118",
-        "kid": "0098765432103",
-        "forfallsdato": "2026-11-15",
-        "nettobelop": 4000.00,
-        "mvaBelop": 1000.00,
-        "utestaende": 5000.00
-      }
-    ],
-    "betalingsinformasjon": {
-      "totalsum": 5000.00,
-      "sumHjemmelskrav": 0.00,
-      "sumAndreKrav": 5000.00,
-      "kontonummer": "15032054321",
-      "kid": "0098765432103",
-      "forfallsdato": "2026-11-15"
+  "gebyrerForretningsforer": [
+    {
+      "gebyrtype": "eierskiftegebyr",
+      "beskrivelse": "Gebyr eierskifte",
+      "fakturanummer": "200118",
+      "belop": 5000.00
     }
-  }
+  ]
 }
 ```
 
@@ -473,55 +385,43 @@ Resultatet inneholder alle utestående krav, forfalte og ikke forfalte, beregnet
 * beregnetDato – datoen restansen er beregnet for
 * merknad – standardtekst fra forretningsfører som vises megler (valgfritt)
 * restanserBoligselskap – utestående krav til boligselskapet
-  * felleskostnader – utestående felleskostnader (kan være tom)
-  * andreKostnader – andre utestående kostnader, f.eks. energi og kapitalinnkallinger (kan være tom)
+  * krav – utestående krav, f.eks. felleskostnader, energi og kapitalinnkallinger (kan være tom)
   * betalingsinformasjon – betalingsinformasjon for boligselskapet
 * inkasso – inkassosaker (valgfritt, bare med når krav er sendt til inkasso)
-* restanserForretningsforer – gebyrer til forretningsfører (valgfritt, under avklaring og kan utelates)
+* gebyrerForretningsforer – gebyrer til forretningsfører (valgfritt)
 
-#### Krav i felleskostnader og andreKostnader
+#### restanserBoligselskap.krav
 
 * kravtype – `hjemmelskrav` eller `annet`
+* kategori – kategori, f.eks. `felleskostnader`, `energi` eller `kapitalinnkalling` (valgfritt)
+* beskrivelse – varebeskrivelse fra fagsystemet (valgfritt)
 * fakturanummer – fakturanummer i fagsystemet
-* kid – KID for kravet (valgfritt)
 * fakturadato – fakturadato
 * forfallsdato – forfallsdato
-* periodeFra / periodeTil – perioden kravet gjelder
-* kategori – kategori, f.eks. `energi` eller `kapitalinnkalling` (valgfritt, brukes for andreKostnader)
-* beskrivelse – varebeskrivelse fra fagsystemet (valgfritt, brukes for andreKostnader)
-* nettobelop / mvaBelop – nettobeløp og mva i NOK
-* utestaende – gjenstående å betale på kravet (delbetaling støttes)
-* forfalt – sann hvis forfallsdatoen er passert
+* utestaende – gjenstående å betale på kravet i NOK (delbetaling støttes)
 
 #### betalingsinformasjon
 
 * totalsum – sum av `utestaende` for alle krav megler skal betale. Krav under inkasso er ikke med
-* sumHjemmelskrav – sum av krav med kravtype `hjemmelskrav`
-* sumAndreKrav – sum av krav med kravtype `annet`
 * kontonummer – kontonummer (11 siffer)
 * kid – KID for samlet innbetaling (valgfritt)
-* forfallsdato – forfallsdato for samlet innbetaling
 
-Megler betaler alle krav til hver mottaker samlet. Forretningsfører fordeler innbetalingen på kravene.
+Megler betaler alle krav til boligselskapet samlet. Forretningsfører fordeler innbetalingen på kravene.
 
 #### inkasso.saker
 
 * saksnummer – saksnummer hos inkassoselskapet
-* belop – hovedstol som er sendt til inkasso (valgfritt)
+* utestaendeBoligselskap – utestående til boligselskapet i saken, i NOK (valgfritt)
 * inkassoselskap – inkassoselskap: navn, telefon (valgfritt) og epost (valgfritt)
 
 Krav under inkasso listes bare her og gjøres opp direkte med inkassoselskapet.
 
-#### restanserForretningsforer.gebyrer
+#### gebyrerForretningsforer
 
 * gebyrtype – en av `forhandsutlysingsgebyr`, `eierskiftegebyr`, `administrasjonsgebyr`, `noteringsgebyr` eller `transportgebyr`
 * beskrivelse – fritekst (valgfritt)
 * fakturanummer – fakturanummer i fagsystemet
-* kid – KID for gebyret (valgfritt)
-* forfallsdato – forfallsdato
-* nettobelop / mvaBelop / utestaende – beløp i NOK
-
-`betalingsinformasjon` for gebyrene har samme format som for boligselskapet.
+* belop – beløp i NOK
 
 Kan restansen ikke leveres elektronisk, svarer forretningsfører med en [feil](feilmeldinger.md)-melding i stedet, f.eks. kode 33 `manuellBehandling`.
 

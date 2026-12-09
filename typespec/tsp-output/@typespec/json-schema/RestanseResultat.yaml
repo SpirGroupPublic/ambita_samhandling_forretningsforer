@@ -12,19 +12,14 @@ properties:
   restanserBoligselskap:
     type: object
     properties:
-      felleskostnader:
-        type: array
-        items:
-          $ref: "#/$defs/Restansepost"
-      andreKostnader:
+      krav:
         type: array
         items:
           $ref: "#/$defs/Restansepost"
       betalingsinformasjon:
         $ref: "#/$defs/Betalingsinformasjon"
     required:
-      - felleskostnader
-      - andreKostnader
+      - krav
       - betalingsinformasjon
   inkasso:
     type: object
@@ -35,18 +30,10 @@ properties:
           $ref: "#/$defs/Inkassosak"
     required:
       - saker
-  restanserForretningsforer:
-    type: object
-    properties:
-      gebyrer:
-        type: array
-        items:
-          $ref: "#/$defs/Gebyr"
-      betalingsinformasjon:
-        $ref: "#/$defs/Betalingsinformasjon"
-    required:
-      - gebyrer
-      - betalingsinformasjon
+  gebyrerForretningsforer:
+    type: array
+    items:
+      $ref: "#/$defs/Gebyr"
 required:
   - type
   - beregnetDato
@@ -69,68 +56,42 @@ $defs:
             const: hjemmelskrav
           - type: string
             const: annet
-      fakturanummer:
+      kategori:
         type: string
-      kid:
+      beskrivelse:
+        type: string
+      fakturanummer:
         type: string
       fakturadato:
         $ref: "#/$defs/ISODate"
       forfallsdato:
         $ref: "#/$defs/ISODate"
-      periodeFra:
-        $ref: "#/$defs/ISODate"
-      periodeTil:
-        $ref: "#/$defs/ISODate"
-      kategori:
-        type: string
-      beskrivelse:
-        type: string
-      nettobelop:
-        type: string
-      mvaBelop:
-        type: string
       utestaende:
         type: string
-      forfalt:
-        type: boolean
     required:
       - kravtype
       - fakturanummer
       - fakturadato
       - forfallsdato
-      - periodeFra
-      - periodeTil
-      - nettobelop
-      - mvaBelop
       - utestaende
-      - forfalt
   Betalingsinformasjon:
     type: object
     properties:
       totalsum:
         type: string
-      sumHjemmelskrav:
-        type: string
-      sumAndreKrav:
-        type: string
       kontonummer:
         type: string
       kid:
         type: string
-      forfallsdato:
-        $ref: "#/$defs/ISODate"
     required:
       - totalsum
-      - sumHjemmelskrav
-      - sumAndreKrav
       - kontonummer
-      - forfallsdato
   Inkassosak:
     type: object
     properties:
       saksnummer:
         type: string
-      belop:
+      utestaendeBoligselskap:
         type: string
       inkassoselskap:
         type: object
@@ -165,23 +126,12 @@ $defs:
         type: string
       fakturanummer:
         type: string
-      kid:
-        type: string
-      forfallsdato:
-        $ref: "#/$defs/ISODate"
-      nettobelop:
-        type: string
-      mvaBelop:
-        type: string
-      utestaende:
+      belop:
         type: string
     required:
       - gebyrtype
       - fakturanummer
-      - forfallsdato
-      - nettobelop
-      - mvaBelop
-      - utestaende
+      - belop
   BasicResponse:
     type: object
     properties:

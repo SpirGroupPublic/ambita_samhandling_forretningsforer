@@ -202,7 +202,6 @@ model SluttbrevOrdre extends BasicProduct {
 model RestanseOrdre extends BasicProduct {
   type: "restanse";
   salgsmeldingOrdreId: string;
-  datoOverdragelse: ISODateTime;
 }
 
 /**
@@ -533,32 +532,23 @@ alias Kravtype = "hjemmelskrav" | "annet";
 
 model Restansepost {
   kravtype: Kravtype;
-  fakturanummer: string;
-  kid?: string;
-  fakturadato: ISODate;
-  forfallsdato: ISODate;
-  periodeFra: ISODate;
-  periodeTil: ISODate;
   kategori?: string;
   beskrivelse?: string;
-  nettobelop: decimal;
-  mvaBelop: decimal;
+  fakturanummer: string;
+  fakturadato: ISODate;
+  forfallsdato: ISODate;
   utestaende: decimal;
-  forfalt: boolean;
 }
 
 model Betalingsinformasjon {
   totalsum: decimal;
-  sumHjemmelskrav: decimal;
-  sumAndreKrav: decimal;
   kontonummer: string;
   kid?: string;
-  forfallsdato: ISODate;
 }
 
 model Inkassosak {
   saksnummer: string;
-  belop?: decimal;
+  utestaendeBoligselskap?: decimal;
   inkassoselskap: {
     navn: string;
     telefon?: string;
@@ -570,11 +560,7 @@ model Gebyr {
   gebyrtype: "forhandsutlysingsgebyr" | "eierskiftegebyr" | "administrasjonsgebyr" | "noteringsgebyr" | "transportgebyr";
   beskrivelse?: string;
   fakturanummer: string;
-  kid?: string;
-  forfallsdato: ISODate;
-  nettobelop: decimal;
-  mvaBelop: decimal;
-  utestaende: decimal;
+  belop: decimal;
 }
 
 /**
@@ -587,17 +573,13 @@ model RestanseResultat extends BasicResponse {
   beregnetDato: ISODate;
   merknad?: string;
   restanserBoligselskap: {
-    felleskostnader: Restansepost[];
-    andreKostnader: Restansepost[];
+    krav: Restansepost[];
     betalingsinformasjon: Betalingsinformasjon;
   };
   inkasso?: {
     saker: Inkassosak[];
   };
-  restanserForretningsforer?: {
-    gebyrer: Gebyr[];
-    betalingsinformasjon: Betalingsinformasjon;
-  };
+  gebyrerForretningsforer?: Gebyr[];
 }
 
 union CallbackEvent {

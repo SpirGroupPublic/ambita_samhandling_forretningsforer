@@ -246,26 +246,15 @@ components:
       type: object
       required:
         - totalsum
-        - sumHjemmelskrav
-        - sumAndreKrav
         - kontonummer
-        - forfallsdato
       properties:
         totalsum:
-          type: number
-          format: decimal
-        sumHjemmelskrav:
-          type: number
-          format: decimal
-        sumAndreKrav:
           type: number
           format: decimal
         kontonummer:
           type: string
         kid:
           type: string
-        forfallsdato:
-          $ref: '#/components/schemas/ISODate'
     Bolig:
       type: object
       properties:
@@ -714,10 +703,7 @@ components:
       required:
         - gebyrtype
         - fakturanummer
-        - forfallsdato
-        - nettobelop
-        - mvaBelop
-        - utestaende
+        - belop
       properties:
         gebyrtype:
           type: string
@@ -731,17 +717,7 @@ components:
           type: string
         fakturanummer:
           type: string
-        kid:
-          type: string
-        forfallsdato:
-          $ref: '#/components/schemas/ISODate'
-        nettobelop:
-          type: number
-          format: decimal
-        mvaBelop:
-          type: number
-          format: decimal
-        utestaende:
+        belop:
           type: number
           format: decimal
     ISODate:
@@ -758,7 +734,7 @@ components:
       properties:
         saksnummer:
           type: string
-        belop:
+        utestaendeBoligselskap:
           type: number
           format: decimal
         inkassoselskap:
@@ -869,7 +845,6 @@ components:
       required:
         - type
         - salgsmeldingOrdreId
-        - datoOverdragelse
       properties:
         type:
           type: string
@@ -877,8 +852,6 @@ components:
             - restanse
         salgsmeldingOrdreId:
           type: string
-        datoOverdragelse:
-          $ref: '#/components/schemas/ISODateTime'
       allOf:
         - $ref: '#/components/schemas/BasicProduct'
       description: |-
@@ -902,19 +875,14 @@ components:
         restanserBoligselskap:
           type: object
           properties:
-            felleskostnader:
-              type: array
-              items:
-                $ref: '#/components/schemas/Restansepost'
-            andreKostnader:
+            krav:
               type: array
               items:
                 $ref: '#/components/schemas/Restansepost'
             betalingsinformasjon:
               $ref: '#/components/schemas/Betalingsinformasjon'
           required:
-            - felleskostnader
-            - andreKostnader
+            - krav
             - betalingsinformasjon
         inkasso:
           type: object
@@ -925,18 +893,10 @@ components:
                 $ref: '#/components/schemas/Inkassosak'
           required:
             - saker
-        restanserForretningsforer:
-          type: object
-          properties:
-            gebyrer:
-              type: array
-              items:
-                $ref: '#/components/schemas/Gebyr'
-            betalingsinformasjon:
-              $ref: '#/components/schemas/Betalingsinformasjon'
-          required:
-            - gebyrer
-            - betalingsinformasjon
+        gebyrerForretningsforer:
+          type: array
+          items:
+            $ref: '#/components/schemas/Gebyr'
       allOf:
         - $ref: '#/components/schemas/BasicResponse'
       description: |-
@@ -949,45 +909,26 @@ components:
         - fakturanummer
         - fakturadato
         - forfallsdato
-        - periodeFra
-        - periodeTil
-        - nettobelop
-        - mvaBelop
         - utestaende
-        - forfalt
       properties:
         kravtype:
           type: string
           enum:
             - hjemmelskrav
             - annet
-        fakturanummer:
+        kategori:
           type: string
-        kid:
+        beskrivelse:
+          type: string
+        fakturanummer:
           type: string
         fakturadato:
           $ref: '#/components/schemas/ISODate'
         forfallsdato:
           $ref: '#/components/schemas/ISODate'
-        periodeFra:
-          $ref: '#/components/schemas/ISODate'
-        periodeTil:
-          $ref: '#/components/schemas/ISODate'
-        kategori:
-          type: string
-        beskrivelse:
-          type: string
-        nettobelop:
-          type: number
-          format: decimal
-        mvaBelop:
-          type: number
-          format: decimal
         utestaende:
           type: number
           format: decimal
-        forfalt:
-          type: boolean
     Saksbehandler:
       type: object
       properties:
