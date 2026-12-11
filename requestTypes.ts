@@ -131,6 +131,7 @@ export interface Salgsmelding extends BasicProduct {
   finnkode?: string
   salg: Salg
   bolig: Bolig
+  /** Fritekst, maks 250 tegn. Aldri tom; utelates når salget ikke omfatter noe tilleggsobjekt */
   tilleggsobjekt?: string
 }
 

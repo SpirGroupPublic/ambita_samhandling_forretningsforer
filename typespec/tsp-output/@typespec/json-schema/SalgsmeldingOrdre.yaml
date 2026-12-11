@@ -37,7 +37,8 @@ properties:
     $ref: "#/$defs/Bolig"
   tilleggsobjekt:
     type: string
-    maxLength: 4000
+    minLength: 1
+    maxLength: 250
 required:
   - type
   - kjopere

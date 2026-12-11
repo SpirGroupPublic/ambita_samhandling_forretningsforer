@@ -1136,7 +1136,8 @@ components:
           $ref: '#/components/schemas/Bolig'
         tilleggsobjekt:
           type: string
-          maxLength: 4000
+          minLength: 1
+          maxLength: 250
       allOf:
         - $ref: '#/components/schemas/BasicProduct'
       description: |-

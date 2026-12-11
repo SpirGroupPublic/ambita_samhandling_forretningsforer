@@ -155,7 +155,8 @@ model SalgsmeldingOrdre extends BasicProduct {
   finnkode?: string;
   salg: Salg;
   bolig: Bolig;
-  @maxLength(4000)
+  @minLength(1)
+  @maxLength(250)
   tilleggsobjekt?: string;
 }
 
